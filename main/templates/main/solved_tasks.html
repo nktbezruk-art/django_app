@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %} Выполненные {% endblock %}
+
+{% block content %}
+    {% if not solved_tasks %}
+       <h1>Задач нет</h1>
+    {% else %}
+       {% for task in solved_tasks %}
+           <div>
+               <h1>{{ task.title }}</h1>
+               <p>{{ task.description }}</p>
+               <p>{{ task.created }}</p>
+               <p>Статус: ✅ Выполнено</p>
+           </div>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

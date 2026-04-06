@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %} {{ task.title }} {% endblock %}
+
+{% block content %}
+        <div>
+            <h2>{{ task.title }}</h2>
+            <p>{{ task.description }}</p>
+            <p>{{ task.created }}</p>
+            <p>Статус: {% if task.completed %} ✅ Выполнено {% else %} ❌ Не выполнено {% endif %}</p>
+        </div>
+        <a href="#">Изменить</a>
+        <a href="#">Удалить</a>
+        <a href="{% url 'main:index' %}">Главная</a>
+        <a href="{% url 'main:solved_tasks' %}">Выполненные задачи</a>
+        <a href="{% url 'main:unsolved_tasks' %}">Не выполненные задачи</a>
+{% endblock %}

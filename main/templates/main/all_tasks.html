@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %} Главная {% endblock %}
+
+{% block content %}
+    {% if not all_tasks %}
+       <h1>Задач нет</h1>
+    {% else %}
+       {% for task in all_tasks %}
+           <div>
+               <a href="{% url 'main:task_detail' task.slug %}">{{ task.title }}</a>
+               <p>{{ task.description }}</p>
+               <p>{{ task.created }}</p>
+               <p>Статус: {% if task.completed %} ✅ Выполнено {% else %} ❌ Не выполнено {% endif %}</p>
+           </div>
+        {% endfor %}
+    {% endif %}
+{% endblock %}
