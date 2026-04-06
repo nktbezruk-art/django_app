@@ -1,3 +1,33 @@
+from unidecode import unidecode
 from django.db import models
+from django.utils import timezone
+from django.utils.text import slugify
+
 
 # Create your models here.
+class Task(models.Model):
+    title = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    completed = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = (slugify(unidecode(self.title)))
+        if self.pk:
+            old_task = Task.objects.filter(pk=self.pk).first()
+            if old_task and not old_task.completed and self.completed:
+                self.completed_at = timezone.now()
+            elif old_task and old_task.completed and not self.completed:
+                self.completed_at = None
+        super().save(*args, **kwargs)
+
+    class Meta:
+        ordering = ['-created']
+        verbose_name = 'Задача'
+        verbose_name_plural = 'Задачи'
+
+    def __str__(self):
+        return self.title
