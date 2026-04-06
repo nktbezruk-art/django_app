@@ -9,8 +9,11 @@
             <p>{{ task.created }}</p>
             <p>Статус: {% if task.completed %} ✅ Выполнено {% else %} ❌ Не выполнено {% endif %}</p>
         </div>
-        <a href="#">Изменить</a>
-        <a href="#">Удалить</a>
+        <a href="{% url 'main:edit_task' task.slug %}">Изменить</a>
+        <form method="post" action="{% url 'main:delete_task' task.slug %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit">Удалить</button>
+        </form>
         <a href="{% url 'main:index' %}">Главная</a>
         <a href="{% url 'main:solved_tasks' %}">Выполненные задачи</a>
         <a href="{% url 'main:unsolved_tasks' %}">Не выполненные задачи</a>

@@ -12,9 +12,14 @@
         <a href="{% url 'main:index' %}">Все задачи</a>
         <a href="{% url 'main:unsolved_tasks' %}">Не завершенные</a>
         <a href="{% url 'main:solved_tasks' %}">Завершенные</a>
+        <a href="{% url 'main:create_task' %}">Создать задачу</a>
+    </nav>
+    <br>
+    {% block content %} Base.html content {% endblock %}
+    <br>
+    <footer>
         <a href="{% url 'main:about' %}">О сайте</a>
         <a href="{% url 'main:contact' %}">Контакты</a>
-    </nav>
-    {% block content %} Base.html content {% endblock %}
+    </footer>
 </body>
 </html>
