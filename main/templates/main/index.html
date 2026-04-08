@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %} Задачи на неделю {% endblock %}
+
+{% block content %}
+    {% if not today_tasks %}
+        <h1 class="text-center">Задач на сегодня нет</h1>
+    {% else %}
+        <h2 class="text-center">Задачи на сегодня</h2>
+        
+        {# Невыполненные задачи #}
+        {% for task in today_tasks %}
+            {% if not task.completed %}
+                <div class="card mb-3">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">
+                                <a href="{% url 'main:task_detail' task.slug %}">{{ task.title }}</a>
+                            </h5>
+                            <p class="card-text">{{ task.description }}</p>
+                            <p class="card-text"><small class="text-muted">Создана: {{ task.created }}</small></p>
+                            <p class="card-text"><small class="text-muted">Срок: {{ task.deadline }}</small></p>
+                            <p>Статус: <span class="badge bg-warning">Не выполнено</span></p>
+                        </div>
+                        <div>
+                            <form method="post" action="{% url 'main:toggle_task' task.slug %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    ✅ Выполнить
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        
+        {# Выполненные задачи #}
+        {% for task in today_tasks %}
+            {% if task.completed %}
+                <div class="card mb-3 bg-light">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">
+                                <del><a href="{% url 'main:task_detail' task.slug %}">{{ task.title }}</a></del>
+                            </h5>
+                            <p class="card-text"><del>{{ task.description }}</del></p>
+                            <p class="card-text"><small class="text-muted">Создана: {{ task.created }}</small></p>
+                            <p class="card-text"><small class="text-muted">Срок: {{ task.deadline }}</small></p>
+                            <p>Статус: <span class="badge bg-success">Выполнено</span></p>
+                        </div>
+                        <div>
+                            <form method="post" action="{% url 'main:toggle_task' task.slug %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-secondary btn-lg">
+                                    ↩️ Вернуть
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    {% if not week_tasks %}
+        <h1 class="text-center">Задач на неделю нет</h1>
+    {% else %}
+        <h2 class="text-center">Задачи на неделю</h2>
+        
+        {# Невыполненные задачи #}
+        {% for task in week_tasks %}
+            {% if not task.completed %}
+                <div class="card mb-3">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">
+                                <a href="{% url 'main:task_detail' task.slug %}">{{ task.title }}</a>
+                            </h5>
+                            <p class="card-text">{{ task.description }}</p>
+                            <p class="card-text"><small class="text-muted">Создана: {{ task.created }}</small></p>
+                            <p class="card-text"><small class="text-muted">Срок: {{ task.deadline }}</small></p>
+                            <p>Статус: <span class="badge bg-warning">Не выполнено</span></p>
+                        </div>
+                        <div>
+                            <form method="post" action="{% url 'main:toggle_task' task.slug %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    ✅ Выполнить
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        
+        {# Выполненные задачи #}
+        {% for task in week_tasks %}
+            {% if task.completed %}
+                <div class="card mb-3 bg-light">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">
+                                <del><a href="{% url 'main:task_detail' task.slug %}">{{ task.title }}</a></del>
+                            </h5>
+                            <p class="card-text"><del>{{ task.description }}</del></p>
+                            <p class="card-text"><small class="text-muted">Создана: {{ task.created }}</small></p>
+                            <p class="card-text"><small class="text-muted">Срок: {{ task.deadline }}</small></p>
+                            <p>Статус: <span class="badge bg-success">Выполнено</span></p>
+                        </div>
+                        <div>
+                            <form method="post" action="{% url 'main:toggle_task' task.slug %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-secondary btn-lg">
+                                    ↩️ Вернуть
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endblock %}

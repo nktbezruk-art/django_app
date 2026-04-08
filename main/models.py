@@ -2,15 +2,18 @@ from unidecode import unidecode
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
+from django.conf import settings
 
 
 # Create your models here.
 class Task(models.Model):
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     title = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True, blank=True)
     description = models.TextField(null=True, blank=True)
     completed = models.BooleanField(default=False)
     created = models.DateTimeField(auto_now_add=True)
+    deadline = models.DateField(default=timezone.now)
     completed_at = models.DateTimeField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
