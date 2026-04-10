@@ -17,14 +17,23 @@ class Task(models.Model):
     completed_at = models.DateTimeField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
+        # Генерация уникального slug
         if not self.slug:
-            self.slug = (slugify(unidecode(self.title)))
+            base_slug = slugify(unidecode(self.title))
+            self.slug = base_slug
+            counter = 1
+            while Task.objects.filter(slug=self.slug).exists():
+                self.slug = f"{base_slug}-{counter}"
+                counter += 1
+
+        # Логика completed_at
         if self.pk:
             old_task = Task.objects.filter(pk=self.pk).first()
             if old_task and not old_task.completed and self.completed:
                 self.completed_at = timezone.now()
             elif old_task and old_task.completed and not self.completed:
                 self.completed_at = None
+
         super().save(*args, **kwargs)
 
     class Meta:
