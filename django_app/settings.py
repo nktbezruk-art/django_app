@@ -43,8 +43,11 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'main',
     'users',
+    'api',
     'crispy_forms',
     'crispy_bootstrap5',
+    'rest_framework',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -139,3 +142,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # pytest
 TEST_RUNNER = 'pytest_django.runner.PytestTestRunner'
+
+REST_FRAMEWORK = {
+    # Эта строка говорит DRF использовать drf-spectacular для генерации документации
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
