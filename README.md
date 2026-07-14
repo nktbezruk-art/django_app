@@ -65,4 +65,4 @@ docker compose exec web pytest --cov=. --cov-report=term-missing
 
 ## 👥 Разработчик
 
-nktbezruk-art — Построено в процессе изучения Django REST Framework и Docker.
+nktbezruk-art — Построено в процессе изучения Django REST Framework и Docker. 
